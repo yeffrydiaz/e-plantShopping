@@ -1,10 +1,9 @@
-import { Link } from 'react-router-dom';
-import { ShoppingCart, Leaf } from 'lucide-react';
-import { useSelector } from 'react-redux';
-import { RootState } from '../store/store';
+import { Link } from "react-router-dom";
+import { ShoppingCart, Leaf } from "lucide-react";
+import { useSelector } from "react-redux";
 
 export default function Navbar() {
-  const cartItems = useSelector((state: RootState) => state.cart.items);
+  const cartItems = useSelector((state) => state.cart.items);
   const totalQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
 
   return (
@@ -15,9 +14,15 @@ export default function Navbar() {
           <span>Paradise Nursery</span>
         </Link>
         <div className="flex space-x-6 items-center">
-          <Link to="/" className="hover:text-green-200 transition-colors">Home</Link>
-          <Link to="/about" className="hover:text-green-200 transition-colors">About Us</Link>
-          <Link to="/products" className="hover:text-green-200 transition-colors">Products</Link>
+          <Link to="/" className="hover:text-green-200 transition-colors">
+            Home
+          </Link>
+          <Link to="/about" className="hover:text-green-200 transition-colors">
+            About Us
+          </Link>
+          <Link to="/products" className="hover:text-green-200 transition-colors">
+            Products
+          </Link>
           <Link to="/cart" className="relative hover:text-green-200 transition-colors">
             <ShoppingCart className="h-6 w-6" />
             {totalQuantity > 0 && (

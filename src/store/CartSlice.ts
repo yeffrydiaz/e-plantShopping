@@ -1,31 +1,14 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
-export interface Plant {
-  id: string;
-  name: string;
-  description: string;
-  cost: number;
-  image: string;
-  category: string;
-}
-
-export interface CartItem extends Plant {
-  quantity: number;
-}
-
-interface CartState {
-  items: CartItem[];
-}
-
-const initialState: CartState = {
+const initialState = {
   items: [],
 };
 
 const cartSlice = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState,
   reducers: {
-    addItem: (state, action: PayloadAction<Plant>) => {
+    addItem: (state, action) => {
       const existingItem = state.items.find((item) => item.id === action.payload.id);
       if (existingItem) {
         existingItem.quantity += 1;
@@ -33,27 +16,23 @@ const cartSlice = createSlice({
         state.items.push({ ...action.payload, quantity: 1 });
       }
     },
-    removeItem: (state, action: PayloadAction<string>) => {
+    removeItem: (state, action) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
     },
-    increaseQuantity: (state, action: PayloadAction<string>) => {
-      const item = state.items.find((item) => item.id === action.payload);
+    updateQuantity: (state, action) => {
+      const { id, amount } = action.payload;
+      const item = state.items.find((entry) => entry.id === id);
       if (item) {
-        item.quantity += 1;
-      }
-    },
-    decreaseQuantity: (state, action: PayloadAction<string>) => {
-      const item = state.items.find((item) => item.id === action.payload);
-      if (item) {
-        if (item.quantity > 1) {
-          item.quantity -= 1;
+        const nextQuantity = item.quantity + amount;
+        if (nextQuantity > 0) {
+          item.quantity = nextQuantity;
         } else {
-          state.items = state.items.filter((i) => i.id !== action.payload);
+          state.items = state.items.filter((entry) => entry.id !== id);
         }
       }
     },
   },
 });
 
-export const { addItem, removeItem, increaseQuantity, decreaseQuantity } = cartSlice.actions;
+export const { addItem, removeItem, updateQuantity } = cartSlice.actions;
 export default cartSlice.reducer;
