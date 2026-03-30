@@ -1,2 +1,14 @@
-/* App.css */
-/* Tailwind is used for styling, but this file is included for project requirements */
+.landing-hero {
+  background-color: #0f1f17;
+  background-image:
+    linear-gradient(rgba(9, 22, 14, 0.55), rgba(9, 22, 14, 0.45)), url("/landing-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  .landing-hero {
+    background-position: center 30%;
+  }
+}
